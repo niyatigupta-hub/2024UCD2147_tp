@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DFA Minimization Visualizer</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/viz.js/2.1.2/viz.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/viz.js/2.1.2/full.render.js"></script>
+</head>
+
+<body class="main-body">
+
+<!-- TOP NAVBAR -->
+<div class="topbar">
+    <div class="brand">DFA Visualizer</div>
+
+    <div class="nav-center">
+        <select id="mode-select" class="nav-select">
+            <option value="random">Random DFA</option>
+            <option value="user">Custom DFA</option>
+        </select>
+
+        <select id="method-select" class="nav-select">
+            <option value="table">Table Filling</option>
+            <option value="partition">Partitioning</option>
+        </select>
+
+        <button id="btn-generate" class="nav-btn primary">Initialize</button>
+        <button id="btn-reset" class="nav-btn">Reset</button>
+    </div>
+
+    <div class="nav-right">
+        <button class="nav-btn" onclick="toggleDark()">🌙</button>
+    </div>
+</div>
+
+
+<div class="container">
+
+    <!-- MAIN LAYOUT -->
+    <div class="layout">
+
+        <!-- LEFT PANEL -->
+        <div class="panel left-panel">
+
+            <!-- CONFIG -->
+            <div id="config-card" class="card">
+                <h2>Configuration</h2>
+
+                <div id="user-input-fields" class="hidden">
+                    <textarea id="input-trans" placeholder="A: 0->B, 1->C"></textarea>
+                    <input id="input-accept" placeholder="Accept states e.g. C,D"/>
+                </div>
+            </div>
+
+            <!-- PROCESS VIEW (NOW DYNAMIC THEORY IN JS) -->
+            <div class="card process-card">
+                <h2>Process / Theory Flow</h2>
+                <div id="algorithm-view">Click Initialize to start...</div>
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT PANEL -->
+        <div class="panel right-panel">
+
+            <!-- GRAPH -->
+            <div class="card graph-card">
+                <div class="card-header">
+                    <h2>Graph</h2>
+                    <span id="graph-label">Initial DFA</span>
+                </div>
+
+                <div id="graph-container" class="graph-container"></div>
+            </div>
+
+            <!-- BOTTOM -->
+            <div class="bottom-row">
+
+                <!-- STEPS -->
+                <div class="card">
+                    <h2>Steps</h2>
+
+                    <div id="step-description">Ready.</div>
+
+                    <div class="step-counter hidden" id="step-counter">
+                        Step <span id="current-step">0</span> / <span id="total-steps">0</span>
+                    </div>
+
+                    <div class="button-group">
+                        <button id="btn-prev" class="btn">Prev</button>
+                        <button id="btn-next" class="btn primary">Next</button>
+                    </div>
+                </div>
+
+                <!-- TRANSITION TABLE -->
+                <div class="card">
+                    <h2>Transition Table</h2>
+                    <div id="transition-table-view"></div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
